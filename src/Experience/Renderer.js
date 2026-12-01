@@ -13,7 +13,7 @@ export default class Renderer {
     // Options
     this.options = {
       // Same as the sky horizon, it's what the loader fades from
-      clearColor: 0xefe5ce,
+      clearColor: 0xb8d0dc,
       toneMapping: THREE.NeutralToneMapping,
       toneMappingExposure: 1,
     };

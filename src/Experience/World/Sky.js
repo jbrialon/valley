@@ -42,25 +42,26 @@ const isColor = (settings) => settings.view === "color";
 
 // A sky gradient behind the map, and a fog that fades the far terrain into the sky behind it
 export default class Sky {
-  constructor({ fogStart = 100, fogEnd = 250 } = {}) {
+  constructor({ fogEnd = 250 } = {}) {
     this.experience = new Experience();
     this.debug = this.experience.debug;
     this.scene = this.experience.scene;
 
-    // Options
+    // Options, a deep high altitude blue
     this.options = {
-      zenith: "#20405b",
-      mid: "#7394a1",
-      horizon: "#efe5ce",
-      // How high each color sits, 0 is the horizon and 1 is straight up
-      midHeight: 0.2,
-      zenithHeight: 0.6,
+      zenith: "#0f3460",
+      mid: "#2b577c",
+      horizon: "#b8d0dc",
+      // midHeight and zenithHeight place the colors (0 is the horizon, 1 straight up)
+      midHeight: 0.25,
+      zenithHeight: 0.7,
       grain: 0.06,
-      // Haze in the middle distance, the far edge still ends in the sky color
-      fogColor: "#D6DCD2",
-      fogStart,
+      fogColor: "#c4d2d6",
+      // How much of the distance the fog covers before the far edge melts into the sky
+      haze: 0.6,
       fogEnd,
     };
+    this.options.fogStart = fogEnd * (1 - this.options.haze);
 
     // Setup
     this.setUniforms();
@@ -124,7 +125,7 @@ export default class Sky {
 
     this.debugFolder = this.debug.ui.addFolder({
       title: "Sky",
-      expanded: false,
+      expanded: true,
     });
 
     for (const [title, folderSettings] of Object.entries(SETTING_FOLDERS)) {

@@ -38,7 +38,7 @@ export default class World {
   // The fog ends half a tile past the loaded tiles, so their edge fades into the sky
   setSky() {
     const fogEnd = (this.topography.terrainMap.radius + 0.5) * TILE_WORLD;
-    this.sky = new Sky({ fogStart: fogEnd * 0.4, fogEnd });
+    this.sky = new Sky({ fogEnd });
   }
 
   update() {

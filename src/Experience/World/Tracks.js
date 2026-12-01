@@ -8,6 +8,10 @@ export default class Tracks {
     this.debug = this.experience.debug;
     this.terrainMap = terrainMap;
 
+    this.options = {
+      color: "#d16037",
+    };
+
     this.items = [];
 
     // Setup
@@ -17,7 +21,7 @@ export default class Tracks {
 
   setTracks() {
     for (const { id, lngLats } of tracks) {
-      const polyline = new Polyline()
+      const polyline = new Polyline({ color: this.options.color })
         .setLngLats(lngLats)
         .addTo(this.terrainMap);
       polyline.mesh.name = id;
