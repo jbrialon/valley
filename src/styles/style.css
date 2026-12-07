@@ -1,6 +1,7 @@
 @import "./variables/typography.css";
 @import "./variables/colors.css";
 @import "./variables/z-index.css";
+@import "./transitions.css";
 
 * {
   margin: 0;

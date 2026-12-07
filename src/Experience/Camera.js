@@ -198,6 +198,29 @@ export default class Camera {
       navigator.clipboard?.writeText(snippet);
       console.log(snippet);
     });
+
+    this.debugFolder.addButton({ title: "Copy view" }).on("click", () => {
+      const format = (vector) =>
+        `[${vector.x.toFixed(2)}, ${vector.y.toFixed(2)}, ${vector.z.toFixed(2)}]`;
+      const snippet = `{ id: "", position: ${format(this.instance.position)}, target: ${format(this.controls.target)}, fov: ${this.instance.fov} },`;
+      navigator.clipboard?.writeText(snippet);
+      console.log(snippet);
+    });
+  }
+
+  // Jumps to a saved view from src/data/views.js
+  setView(view) {
+    if (this.fly.isLocked) this.fly.unlock();
+
+    this.instance.position.fromArray(view.position);
+    this.target.fromArray(view.target);
+    this.controls.target.copy(this.target);
+    if (view.fov) {
+      this.instance.fov = view.fov;
+      this.instance.updateProjectionMatrix();
+    }
+    this.controls.update();
+    this.debugFolder?.refresh();
   }
 
   resize() {

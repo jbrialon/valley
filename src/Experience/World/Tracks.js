@@ -6,6 +6,7 @@ export default class Tracks {
   constructor({ terrainMap }) {
     this.experience = new Experience();
     this.debug = this.experience.debug;
+    this.manager = this.experience.manager;
     this.terrainMap = terrainMap;
 
     this.options = {
@@ -50,7 +51,16 @@ export default class Tracks {
       roundness: style.uniforms.roundness.value,
       lift: style.options.lift,
       width: style.options.width,
+      step: this.manager.stepIndex,
     };
+
+    // Steps Debug while the scroll is not implemented
+    const stepOptions = Object.fromEntries(
+      this.manager.steps.map(({ name }, index) => [name, index]),
+    );
+    this.debugFolder
+      .addBinding(settings, "step", { label: "Step", options: stepOptions })
+      .on("change", () => this.manager.setStep(settings.step));
 
     this.debugFolder
       .addBinding(settings, "color", { label: "Color" })

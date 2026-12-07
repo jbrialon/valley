@@ -69,6 +69,8 @@ export default class TerrainMap extends THREE.Group {
     // Markers, polylines… anything added with addTo(map) that sits on the ground
     this.overlays = new Set();
     this.overlaysHeightsVersion = 0;
+    // Tiles still downloading, 0 means the map is complete
+    this.loadingCount = 0;
 
     const { tileX, tileY } = lngLatToTile(center, zoom);
     this.centerTile = { tileX, tileY };
@@ -298,6 +300,7 @@ export default class TerrainMap extends THREE.Group {
     const wrappedX =
       ((tileX % this.tileCount) + this.tileCount) % this.tileCount;
 
+    this.loadingCount++;
     try {
       const [terrain, waterTexture] = await Promise.all([
         loadTerrainTexture(this.zoom, wrappedX, tileY, this.accessToken),
@@ -358,6 +361,8 @@ export default class TerrainMap extends THREE.Group {
     } catch (error) {
       // The broken tile stays in the list so it isn't downloaded again every frame
       console.warn(error);
+    } finally {
+      this.loadingCount--;
     }
   }
 

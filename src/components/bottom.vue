@@ -1,5 +1,12 @@
 <template>
   <footer class="bottom">
+    <Transition name="fade" mode="out-in">
+      <div :key="place.id" class="place">
+        <span class="day">{{ dayText }}</span>
+        <h2>{{ place.name }}</h2>
+      </div>
+    </Transition>
+
     <div class="cue">Press <kbd>F</kbd> to explore</div>
 
     <ul class="legend">
@@ -20,6 +27,18 @@ import trailIcon from "./icons/trail.vue";
 export default {
   name: "bottom",
   components: { stepIcon, secondaryIcon, summitIcon, trailIcon },
+  props: {
+    steps: { required: true, type: Array }, // every place of type "step", in trek order
+    currentIndex: { required: true, type: Number }, // index in steps
+  },
+  computed: {
+    place() {
+      return this.steps[this.currentIndex] ?? {};
+    },
+    dayText() {
+      return this.place.dayLabel || `Day ${this.place.days?.[0] ?? ""}`;
+    },
+  },
 };
 </script>
 
@@ -39,6 +58,34 @@ export default {
   color: var(--ui-text-color);
   text-transform: uppercase;
   text-shadow: var(--ui-text-halo);
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.day {
+  border: 1px solid var(--accent-color);
+  background: var(--ui-scrim-color);
+  color: var(--accent-light-color);
+  padding: 3px 6px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 86px;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
 }
 
 .cue {
@@ -88,6 +135,13 @@ kbd {
 }
 
 @media (max-width: 720px) {
+  .bottom {
+    grid-template-columns: 1fr;
+    padding: 0 26px 26px;
+  }
+  h2 {
+    font-size: 56px;
+  }
   .cue,
   .legend {
     display: none;
