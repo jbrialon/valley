@@ -1,13 +1,16 @@
 <template>
   <div class="step">
-    <span class="point"></span>
+    <step-icon class="point" :size="15"></step-icon>
     <span class="name">{{ place.name }}</span>
   </div>
 </template>
 
 <script>
+import stepIcon from "../icons/step.vue";
+
 export default {
   name: "step",
+  components: { stepIcon },
   props: {
     place: { required: true, type: Object },
   },
@@ -25,12 +28,8 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  width: 13px;
-  height: 13px;
-  border: 1px solid var(--ink-color);
-  background: var(--accent-color);
   box-shadow: 0 1px 3px var(--ui-shadow-color);
-  transform: translate(-50%, -50%) rotate(45deg);
+  translate: -50% -50%;
 }
 
 .name {

@@ -1,12 +1,15 @@
 <template>
   <div class="secondary">
-    <span class="point"></span>
+    <secondary-icon class="point" :size="17"></secondary-icon>
   </div>
 </template>
 
 <script>
+import secondaryIcon from "../icons/secondary.vue";
+
 export default {
   name: "secondary",
+  components: { secondaryIcon },
   props: {
     place: { required: true, type: Object },
   },
@@ -24,10 +27,6 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  width: 15px;
-  height: 15px;
-  border: 1px solid var(--ink-color);
-  background: var(--secondary-color);
   transform: translate(-50%, -50%);
 }
 </style>
