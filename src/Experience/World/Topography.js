@@ -1,3 +1,4 @@
+import * as THREE from "three/webgpu";
 import Experience from "../Experience";
 import { TerrainMap } from "../../TerrainMap/index.js";
 
@@ -9,6 +10,8 @@ export default class Topography {
     this.resources = this.experience.resources;
     this.camera = this.experience.camera;
     this.renderer = this.experience.renderer;
+    this.manager = this.experience.manager;
+    this.lastCameraPosition = new THREE.Vector3(Infinity, Infinity, Infinity);
 
     // Options
     this.options = {
@@ -76,6 +79,19 @@ export default class Topography {
 
   update() {
     this.terrainMap.update(this.camera.instance);
+    this.updateCameraLngLat();
+  }
+
+  // Only when the camera moved, so the UI doesn't get an event every frame
+  updateCameraLngLat() {
+    const position = this.camera.instance.position;
+    if (this.lastCameraPosition.equals(position)) return;
+
+    this.lastCameraPosition.copy(position);
+    this.manager.trigger(
+      "camera-move",
+      this.terrainMap.worldToLngLat(position),
+    );
   }
 
   destroy() {

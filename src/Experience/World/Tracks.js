@@ -51,16 +51,32 @@ export default class Tracks {
       roundness: style.uniforms.roundness.value,
       lift: style.options.lift,
       width: style.options.width,
+      chapter: this.manager.chapterIndex,
       step: this.manager.stepIndex,
     };
 
-    // Steps Debug while the scroll is not implemented
+    // Chapter and step Debug while the scroll is not implemented
+    const chapterOptions = Object.fromEntries(
+      this.manager.chapters.map(({ title, index }) => [title, index]),
+    );
+    this.debugFolder
+      .addBinding(settings, "chapter", {
+        label: "Chapter",
+        options: chapterOptions,
+      })
+      .on("change", () => this.manager.setChapter(settings.chapter));
+
     const stepOptions = Object.fromEntries(
       this.manager.steps.map(({ name }, index) => [name, index]),
     );
     this.debugFolder
       .addBinding(settings, "step", { label: "Step", options: stepOptions })
-      .on("change", () => this.manager.setStep(settings.step));
+      .on("change", () => {
+        this.manager.setStep(settings.step);
+        // A step can change the chapter, so the Chapter picker shows it too
+        settings.chapter = this.manager.chapterIndex;
+        this.debugFolder.refresh();
+      });
 
     this.debugFolder
       .addBinding(settings, "color", { label: "Color" })

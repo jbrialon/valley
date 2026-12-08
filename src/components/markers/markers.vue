@@ -19,13 +19,14 @@
 
 <script>
 import places from "../../data/places.js";
+import poi from "./poi.vue";
 import secondary from "./secondary.vue";
 import step from "./step.vue";
 import summit from "./summit.vue";
 
 export default {
   name: "markers",
-  components: { secondary, step, summit },
+  components: { poi, secondary, step, summit },
   props: {
     manager: { required: true, type: Object },
   },
@@ -97,7 +98,8 @@ export default {
     }
   }
 
-  &.secondary {
+  &.secondary,
+  &.poi {
     --lift: 28px;
   }
 }

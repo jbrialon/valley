@@ -4,6 +4,18 @@
       <div :key="place.id" class="place">
         <span class="day">{{ dayText }}</span>
         <h2>{{ place.name }}</h2>
+
+        <div class="stats">
+          <span v-if="place.altitude">
+            <em>{{ format(place.altitude) }}</em> m alt
+          </span>
+          <template v-if="walked">
+            <span class="separator"></span>
+            <span><em>{{ format(walked.distance / 1000) }}</em> km walked</span>
+            <span class="separator"></span>
+            <span><em>+{{ format(walked.ascent) }}</em> m elevation gain</span>
+          </template>
+        </div>
       </div>
     </Transition>
 
@@ -13,6 +25,7 @@
       <li><step-icon></step-icon>Step</li>
       <li><summit-icon></summit-icon>Summit</li>
       <li><secondary-icon></secondary-icon>Village</li>
+      <li><poi-icon></poi-icon>Spot</li>
       <li><trail-icon></trail-icon>Trail</li>
     </ul>
   </footer>
@@ -21,12 +34,13 @@
 <script>
 import stepIcon from "./icons/step.vue";
 import secondaryIcon from "./icons/secondary.vue";
+import poiIcon from "./icons/poi.vue";
 import summitIcon from "./icons/summit.vue";
 import trailIcon from "./icons/trail.vue";
 
 export default {
   name: "bottom",
-  components: { stepIcon, secondaryIcon, summitIcon, trailIcon },
+  components: { stepIcon, secondaryIcon, poiIcon, summitIcon, trailIcon },
   props: {
     steps: { required: true, type: Array }, // every place of type "step", in trek order
     currentIndex: { required: true, type: Number }, // index in steps
@@ -35,8 +49,19 @@ export default {
     place() {
       return this.steps[this.currentIndex] ?? {};
     },
+    // The trek so far, hidden on the first day before any walking
+    walked() {
+      const reached = this.place.reached;
+      return reached && reached.distance > 0 ? reached : null;
+    },
     dayText() {
       return this.place.dayLabel || `Day ${this.place.days?.[0] ?? ""}`;
+    },
+  },
+  methods: {
+    // 3434.4 → "3 434" (narrow no-break space)
+    format(value) {
+      return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
     },
   },
 };
@@ -86,6 +111,28 @@ h2 {
   font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.02em;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+
+  em {
+    font-style: normal;
+    color: var(--accent-light-color);
+  }
+}
+
+.separator {
+  width: 5px;
+  height: 5px;
+  background: var(--accent-color);
+  transform: rotate(45deg);
 }
 
 .cue {

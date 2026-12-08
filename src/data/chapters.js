@@ -12,17 +12,17 @@ export default [
       {
         day: 2,
         track: "vallee-du-langtang-syabru-bensi-lama-hotel",
-        places: ["pairo", "lama-hotel"],
+        places: ["pairo", "bamboo", "lama-hotel"],
       },
       {
         day: 3,
         track: "vallee-du-langtang-lama-hotel-langtang",
-        places: ["langtang"],
+        places: ["langtang-river", "langtang"],
       },
       {
         day: 4,
         track: "vallee-du-langtang-langtang-kyanjin-gumba",
-        places: ["kyanjin-gumpa"],
+        places: ["kyanjin-gumpa", "cheese-factory"],
       },
     ],
   },
@@ -35,7 +35,7 @@ export default [
         day: 5,
         track: "vallee-du-langtang-tserko-ri-4984m",
         // Sleep in Kyanjin again
-        places: ["tserko-ri", "kyanjin-gumpa"],
+        places: ["tserko-ri", "yoga-place", "kyanjin-gumpa"],
       },
     ],
   },
@@ -63,16 +63,10 @@ export default [
         track: "gosaikunda-sing-gomba-gosaikunda",
         places: ["gosaikunda"],
       },
-    ],
-  },
-  {
-    id: "kathmandu",
-    title: "Back to Kathmandu",
-    days: [
       {
         day: 10,
         track: "gosaikunda-gosaikunda-gopte-via-laurebina-pass",
-        places: ["gopte"],
+        places: ["laurebina", "gopte"],
       },
       {
         day: 11,

@@ -4,7 +4,12 @@ import placeList from "./places.js";
 import trackList from "./tracks.json";
 
 export const places = placeList.map((place) =>
-  Object.assign({}, place, { days: [], dayLabel: "", chapters: [] }),
+  Object.assign({}, place, {
+    days: [],
+    dayLabel: "",
+    chapters: [],
+    reached: null,
+  }),
 );
 export const tracks = trackList.map((track) =>
   Object.assign({}, track, { day: null, chapter: null }),
@@ -43,6 +48,23 @@ export const chapters = chapterList.map((chapter, chapterIndex) => ({
 for (const place of places) place.days.sort((first, second) => first - second);
 for (const track of tracks) {
   if (!track.chapter) console.warn(`Track "${track.id}" isn't in any chapter`);
+}
+
+// Totals in meters for the whole trek and for each chapter
+export const trekStats = { distance: 0, ascent: 0, descent: 0 };
+for (const chapter of chapters) {
+  chapter.stats = { distance: 0, ascent: 0, descent: 0 };
+  for (const { track, places: dayPlaces } of chapter.days) {
+    if (track) {
+      for (const key in track.stats) {
+        chapter.stats[key] += track.stats[key];
+        trekStats[key] += track.stats[key];
+      }
+    }
+    for (const place of dayPlaces) {
+      place.reached ??= Object.assign({}, trekStats);
+    }
+  }
 }
 
 // The step places, in the order they're reached

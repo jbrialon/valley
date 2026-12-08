@@ -110,4 +110,36 @@ export default [
     photos: 41,
     lngLat: [85.57095963971749, 28.217615802353784],
   },
+  {
+    id: "bamboo",
+    name: "Bamboo",
+    type: "secondary",
+    altitude: 1978,
+    lngLat: [85.397536, 28.155184],
+  },
+  {
+    id: "laurebina",
+    name: "Laurebina Pass",
+    type: "summit",
+    altitude: 4660,
+    lngLat: [85.429525, 28.073027],
+  },
+  {
+    id: "langtang-river",
+    name: "Langtang River",
+    type: "poi",
+    lngLat: [85.449082, 28.191066],
+  },
+  {
+    id: "cheese-factory",
+    name: "Cheese Factory",
+    type: "poi",
+    lngLat: [85.567566, 28.209333],
+  },
+  {
+    id: "yoga-place",
+    name: "Yoga Place",
+    type: "poi",
+    lngLat: [85.606458, 28.201885],
+  },
 ];
