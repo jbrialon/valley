@@ -8,18 +8,20 @@
     :chapter-title="chapter ? chapter.title : ''"
   ></top>
   <bottom :steps="manager.steps" :current-index="stepIndex"></bottom>
+  <corners></corners>
 </template>
 
 <script>
 import markers from "./components/markers/markers.vue";
 import top from "./components/top.vue";
 import bottom from "./components/bottom.vue";
+import corners from "./components/corners.vue";
 
 import Experience from "./Experience/Experience.js";
 
 export default {
   name: "App",
-  components: { markers, top, bottom },
+  components: { markers, top, bottom, corners },
   data() {
     return { chapter: null, stepIndex: 0 };
   },
