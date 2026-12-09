@@ -18,7 +18,7 @@
 </template>
 
 <script>
-import places from "../../data/places.js";
+import { places } from "../../data/journey.js";
 import poi from "./poi.vue";
 import secondary from "./secondary.vue";
 import step from "./step.vue";
@@ -44,7 +44,7 @@ export default {
         if (!screen) return;
 
         // A hidden marker stays where it was, so it fades out in place
-        // TODO: does not always work 
+        // TODO: does not always work
         if (visible) {
           screen.x = Math.round(x);
           screen.y = Math.round(y);
